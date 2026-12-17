@@ -67,6 +67,9 @@ public static partial class AdminPages
         .n { text-align: right; font-variant-numeric: tabular-nums; }
         td.n, td.t { font-family: var(--mono); font-size: .82rem; }
         td.t { color: var(--muted); }
+        /* A count among days that are mostly empty: the zeros and a day with nothing on it recede, anything else stands out */
+        td.zero, tr.idle td { color: var(--faint); }
+        td.hit { color: var(--accent); font-weight: 700; }
         .sorted { color: var(--fg); }
         .sorted::after { content: " \25BE"; }
         tr.group th { padding-top: 1.1rem; background: var(--surface); color: var(--fg); font-size: .74rem; letter-spacing: .08em; border-bottom: 1px solid var(--line-strong); }

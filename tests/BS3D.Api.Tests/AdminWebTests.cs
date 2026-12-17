@@ -284,7 +284,9 @@ public sealed class AdminWebTests
         string overview = await page.Client.GetStringAsync("/");
         Assert.Contains("<strong>2</strong><small>1 hidden</small>", overview);
         Assert.Contains("<strong>2</strong><small>0 unfinished · 0 by hidden players</small>", overview);
-        Assert.Contains("<tr><td>2026-09-15</td><td class=\"n\">2</td><td class=\"n\">0</td><td class=\"n\">2</td></tr>", overview);
+        // A day's counts: any but zero marked to stand out, a zero to recede, and the day before, with nothing on it, as a whole
+        Assert.Contains("<tr><td>2026-09-15</td><td class=\"n hit\">2</td><td class=\"n zero\">0</td><td class=\"n hit\">2</td></tr>", overview);
+        Assert.Contains("<tr class=\"idle\"><td>2026-09-14</td><td class=\"n zero\">0</td><td class=\"n zero\">0</td><td class=\"n zero\">0</td></tr>", overview);
         Assert.Contains($"<tr><td>2026-09-15</td><td>{Reasons.OverCeiling}</td><td class=\"n\">2</td></tr>", overview);
 
         string live = await page.Client.GetStringAsync("/live");

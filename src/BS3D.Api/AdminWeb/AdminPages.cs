@@ -37,7 +37,8 @@ public static partial class AdminPages
         {
             string date = ScoreStore.DayOf(now.AddDays(-i));
             AdminData.Day day = byDate.GetValueOrDefault(date) ?? new AdminData.Day(date, 0, 0, 0);
-            return Html.M($"<tr><td>{date}</td><td class=\"n\">{day.Clears}</td><td class=\"n\">{day.Unfinished}</td><td class=\"n\">{day.NewPlayers}</td></tr>");
+            Markup row = day is { Clears: 0, Unfinished: 0, NewPlayers: 0 } ? Html.M($"<tr class=\"idle\">") : Html.M($"<tr>");
+            return Html.M($"{row}<td>{date}</td>{Count(day.Clears)}{Count(day.Unfinished)}{Count(day.NewPlayers)}</tr>");
         }));
 
         Markup refusals = o.Refusals.Count == 0
@@ -63,6 +64,16 @@ public static partial class AdminPages
             </div>
             """), refresh: false);
     }
+
+    /// <summary>
+    /// A count in a column of days: a zero faint, any other count bold in the accent colour, and on the overview a day
+    /// with nothing on it faint as a whole (<c>idle</c>), its date too, so a day with anything reads across its row.
+    /// Written alike, the 8 clears of 2026-12-07 read as one more number among the zeros of the days around it and the
+    /// owner did not see them.
+    /// </summary>
+    internal static Markup Count(int n) => n == 0
+        ? Html.M($"<td class=\"n zero\">0</td>")
+        : Html.M($"<td class=\"n hit\">{n}</td>");
 
     /// <summary>
     /// A copy older than its days between copies and one more day is warned about: one missed night is not. The copy off
